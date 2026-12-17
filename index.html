@@ -103,13 +103,13 @@
 <section class="sec on-lilac" id="donner">
   <div class="wrap">
     <div class="sec-h"><span class="eyebrow rv">Vous voulez donner ?</span><h2 class="rv">Votre ancien téléphone peut se rallumer pour quelqu’un.</h2>
-      <p class="lead dstat rv">La collecte se prépare à Toulon. Vous pouvez essayer le parcours de don avec des informations fictives. Aucun dépôt ne sera réservé.</p></div>
+      <p class="lead dstat rv">Proposez votre appareil et indiquez votre lieu et votre jour préférés. L’équipe ON pourra étudier votre demande.</p></div>
     <ol class="path rv" aria-label="Devenir donateur en 3 étapes">
-      <li><b>1</b><span>Simuler un don<small>1 minute, en ligne</small></span></li>
+      <li><b>1</b><span>Proposer un don<small>1 minute, en ligne</small></span></li>
       <li><b>2</b><span>Je prépare mon appareil<small>4 cases à cocher</small></span></li>
       <li><b>3</b><span>Je le dépose<small>et je deviens donateur officiel</small></span></li>
     </ol>
-    <div class="btns rv dgo"><button class="btn-on" type="button" data-charte>Simuler un don</button></div>
+    <div class="btns rv dgo"><button class="btn-on" type="button" data-charte>Proposer un don</button></div>
     <div class="grid2">
       <div class="box mint rv"><h3>Ce qu’on accepte</h3><ul class="list ok"><li>Smartphones 4G ou 5G</li><li>Ordinateurs et tablettes</li><li>Chargeurs et câbles, de préférence USB-C</li></ul><ul class="list no" style="margin-top:6px"><li>Pas de téléphones seulement 2G ou 3G : ces réseaux s’éteignent</li><li>Une batterie gonflée ou abîmée : signalez-la à l’accueil</li></ul></div>
       <div class="box rv" id="check"><h3>Avant d’y aller, je coche.</h3>
@@ -122,7 +122,7 @@
         <div class="ckdone" id="ckdone" hidden><p><b>C’est prêt !</b> Il ne reste qu’une chose : le déposer. Vos données seront de toute façon effacées par un professionnel.</p><button class="btn-on" type="button" data-charte>Je choisis mon jour de dépôt</button></div></div>
     </div>
     <div class="box blue rv" style="margin-top:16px"><h3>Où donner ?</h3><p>D’abord à Toulon, dans des lieux avec un accueil. Adresses et horaires publiés au lancement.</p><div class="places"><span style="color:var(--blue)">Mairie et CCAS</span><span style="color:var(--blue)">Université de Toulon</span><span style="color:var(--blue)">France Services</span><span style="color:var(--blue)">Entreprises partenaires</span></div>
-      <div class="btns"><button class="btn-on wbtn" type="button" data-charte>Essayer le choix du lieu et du jour</button></div></div>
+      <div class="btns"><button class="btn-on wbtn" type="button" data-charte>Proposer un lieu et un jour</button></div></div>
   </div>
 </section>
 <section class="sec" id="partenaires" aria-labelledby="titre-part">
@@ -136,6 +136,17 @@
       <article class="box lilac"><span class="tag">Matériel</span><h3>Équiper une personne</h3><p>Votre entreprise renouvelle son matériel ? Identifiez les téléphones, tablettes et ordinateurs qui pourraient encore servir.</p></article>
       <article class="box line"><span class="tag">Ateliers</span><h3>Accueillir une Escale</h3><p>Proposez une salle accessible, une connexion Internet ou du temps pour accompagner un petit groupe dans ses premières démarches.</p></article>
     </div>
+    <details class="partner-form box line"><summary>Contacter ON pour un partenariat</summary>
+      <form id="partnerForm">
+        <div class="row2"><label class="fld">Prénom<input name="prenom" maxlength="100" required autocomplete="given-name"></label><label class="fld">Nom<input name="nom" maxlength="100" required autocomplete="family-name"></label></div>
+        <label class="fld">E-mail<input name="email" type="email" maxlength="254" required autocomplete="email"></label>
+        <label class="fld">Organisation<input name="organisation" maxlength="150" required autocomplete="organization"></label>
+        <label class="fld">Votre message<textarea name="message" maxlength="1500" rows="4" required></textarea></label>
+        <label class="cons"><input type="checkbox" name="consent" required> J’accepte que l’équipe ON utilise ces informations pour répondre à ma demande.</label>
+        <label class="trap" aria-hidden="true">Site web<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p id="partnerMsg" role="status"></p><button class="btn-on" type="submit">Envoyer la demande</button>
+      </form>
+    </details>
     <a class="partner-link" href="#nous">Découvrir l’équipe de Com’Osé <span aria-hidden="true">→</span></a>
   </div>
 </section>
@@ -238,29 +249,29 @@
       <span class="ch-on" aria-hidden="true"></span>
       <h2 id="chTitle">Bienvenue sur ON.</h2>
       <p>Un ancien téléphone dort dans un tiroir ? Signez la charte du donateur : on vous rappelle le jour du dépôt, et vous devenez <b>donateur officiel</b> dès qu’il est déposé.</p>
-      <div class="ch-btns"><button class="btn-on" type="button" data-go="form">Simuler un don</button><a class="btn2" href="#aide-moi" data-close>Je cherche de l’aide</a></div>
+      <div class="ch-btns"><button class="btn-on" type="button" data-go="form">Proposer un don</button><a class="btn2" href="#aide-moi" data-close>Je cherche de l’aide</a></div>
       <button class="ch-later" type="button" data-close>Plus tard, je visite d’abord</button>
     </div>
 
     <form class="ch-v" data-v="form" id="chForm" novalidate hidden>
       <span class="eyebrow">La charte du donateur ON</span>
       <h2>Je m’engage. ON aussi.</h2>
-      <p id="demo">Aucune collecte n’est ouverte. Démonstration. Utilisez des données fictives. Votre carte reste sur cet appareil. Aucun e-mail ne sera envoyé.</p>
+      <p id="demo">Vos coordonnées sont transmises à l’équipe ON pour traiter votre demande. Le lieu et le jour sont des préférences à confirmer.</p>
       <div class="pact">
         <div><h3>Je m’engage à</h3><ul><li>préparer mon appareil : les 4 cases « Avant d’y aller »</li><li>le déposer dans un lieu ON, le jour que je choisis</li><li>en parler autour de moi</li></ul></div>
         <div><h3>ON s’engage à</h3><ul><li>faire effacer mes données par un professionnel</li><li>l’offrir gratuitement à une personne qui en a besoin</li><li>me prévenir quand il a trouvé quelqu’un</li></ul></div>
       </div>
-      <div class="row2"><label class="fld">Prénom<input name="prenom" value="Camille" readonly autocomplete="off" placeholder="Camille" required></label><label class="fld">Nom<input name="nom" value="Exemple" readonly autocomplete="off" placeholder="Exemple" required></label></div>
-      <label class="fld">Adresse e-mail<input name="email" value="camille@example.org" readonly type="email" inputmode="email" autocomplete="off" placeholder="camille@example.org" required></label>
+      <div class="row2"><label class="fld">Prénom<input name="prenom" autocomplete="off" placeholder="Camille" required></label><label class="fld">Nom<input name="nom" autocomplete="off" placeholder="Exemple" required></label></div>
+      <label class="fld">Adresse e-mail<input name="email" type="email" inputmode="email" autocomplete="off" placeholder="camille@example.org" required></label>
       <div class="when"><b>Je le dépose…</b>
         <div class="row2"><label class="fld">le<input name="date" type="date" required></label>
         <label class="fld">vers<select name="moment"><option value="matin">10 h, le matin</option><option value="midi">12 h, à midi</option><option value="aprem" selected>15 h, l’après-midi</option><option value="soir">17 h 30, en fin de journée</option></select></label></div>
         <label class="fld">à<select name="lieu"><option>Mairie et CCAS</option><option>Université de Toulon</option><option>France Services</option><option>Entreprise partenaire</option></select></label>
       </div>
-      <label class="cons"><input type="checkbox" name="ok" required> Je comprends que ce don est fictif et qu’aucun rendez-vous ne sera pris. </label>
-      <p class="ch-note">Ces informations servent seulement au rappel et au suivi de votre don. Elles ne sont ni vendues, ni partagées. </p>
+      <label class="cons"><input type="checkbox" name="ok" required> J’accepte la transmission de ces informations à l’équipe ON pour traiter ma demande. </label>
+      <p class="ch-note">Les champs marqués obligatoires servent au traitement de votre demande. N’ajoutez pas de données sensibles. </p>
       <p class="ch-err" id="chErr" aria-live="assertive"></p>
-      <div class="ch-btns"><button class="btn-on" type="button" id="chSubmit">Simuler un don</button></div>
+      <div class="ch-btns"><button class="btn-on" type="button" id="chSubmit">Proposer un don</button></div>
     </form>
 
     <div class="ch-v" data-v="card" hidden>
@@ -286,7 +297,7 @@
     </div>
   </div>
 </div>
-<button class="fab hide" type="button" id="fab" data-charte><i aria-hidden="true"></i><span id="fabT">Simuler un don</span></button>
+<button class="fab hide" type="button" id="fab" data-charte><i aria-hidden="true"></i><span id="fabT">Proposer un don</span></button>
 
 <footer id="pied"><div class="wrap">
   <div class="fgrid">
@@ -297,7 +308,7 @@
   <div class="fbot"><span class="by">Une initiative <img src="images/41524679bbd5.webp" alt="Com’Osé" width="450" height="112" loading="lazy"></span><span>Projet ON · Toulon Provence Méditerranée</span></div>
 </div></footer>
 
-<script src="js/config.js?v=3868daa7"></script>
+<script src="js/config.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

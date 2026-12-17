@@ -346,3 +346,27 @@ section[id] { scroll-margin-top:72px; }
 .crew .mem {background:white;border-radius:20px;padding:1rem .5rem;overflow-wrap:anywhere}
 .crew .mem span {color:var(--green);font-size:1.75rem;font-weight:800}
 .crew .mem b {font-size:1rem}
+/* Formulaire et portraits sur tablette */
+.crew .mem{min-width:0;padding:16px 10px}
+.crew .mem img{max-width:180px;margin:auto;border:4px solid var(--mint)}
+.crew .mem:nth-child(even) img{border-color:var(--lilac)}
+.crew .mem span{font-size:15px;color:var(--navy);font-weight:600}
+#charte .ch-panel{min-width:0;max-width:100%;overscroll-behavior:contain}
+#charte .row2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#charte .fld{min-width:0}
+#charte .fld input,#charte .fld select{min-width:0;max-width:100%;box-sizing:border-box}
+@media(min-width:601px) and (max-width:1024px){
+ #charte{padding:20px;align-items:center}
+ #charte .ch-panel{width:min(640px,100%);max-height:calc(100dvh - 40px);padding:24px}
+ #charte .pact{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){#charte .row2{grid-template-columns:1fr}}
+@media(max-width:600px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.partner-form{margin:20px 0;max-width:680px}
+.partner-form summary{cursor:pointer;font-weight:800}
+.partner-form form{margin-top:20px}
+.fld textarea{display:block;width:100%;margin-top:6px;padding:12px;border:2px solid var(--line);border-radius:14px;font:inherit;color:var(--navy)}
+.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#partnerMsg{margin:10px 0}
+#charte [hidden]{display:none!important}
+#dcNum{overflow-wrap:anywhere}

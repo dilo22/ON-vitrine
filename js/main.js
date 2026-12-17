@@ -144,8 +144,8 @@ const devObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting
 devObs.observe($('#dev'));
 
 /* ---------------- équipe + flèche interactive ---------------- */
-const roles = ['Direction de projet','Communication','Rédaction','Graphisme','Infographie','Photographie'];
-$('#crew').innerHTML=roles.map((role,i)=>`<div class="mem rv"><span aria-hidden="true">0${i+1}</span><b>${role}</b></div>`).join('');
+const crew=[["Hedil", "Direction de projet", "4be3eb93e5a5"], ["Elen", "Communication", "ffb5f5f5edce"], ["Charlène", "Rédaction", "2a6e92e17241"], ["Henrique", "Graphisme", "e15e22646d2a"], ["Kelya", "Infographie", "fe6c6ab05fff"], ["Ilan", "Photographie", "b5ff04439650"]];
+$('#crew').innerHTML=crew.map(([name,role,img])=>`<div class="mem rv"><img src="images/${img}.webp" alt="" width="360" height="360" loading="lazy"><b>${esc(name)}</b><span>${esc(role)}</span></div>`).join('');
 const arrow=$('#arrow'),link=$('#link');
 arrow.addEventListener('click',()=>{const on=!link.classList.contains('on');link.classList.toggle('on',on);arrow.setAttribute('aria-pressed',on);audioInit();on?play('switch',.8):tick()});
 
@@ -167,8 +167,18 @@ cks.forEach(c=>c.addEventListener('change',()=>{tick();CK=cks.map(x=>x.checked);
 
 const MOM={matin:['10:00','vers 10 h'],midi:['12:00','vers 12 h'],aprem:['15:00','vers 15 h'],soir:['17:30','vers 17 h 30']};
 const CHECK_TXT=['Je sauvegarde mes photos et mes contacts','Je déconnecte mon compte Google ou Apple','Je retire ma carte SIM','J’ajoute le chargeur si je l’ai'];
-let D=null;try{D=JSON.parse(localStorage.getItem('on-donateur')||'null')}catch(e){}
-const saveD=()=>{try{D?localStorage.setItem('on-donateur',JSON.stringify(D)):localStorage.removeItem('on-donateur')}catch(e){}};
+let D=null;
+// Les coordonnées restent en mémoire pendant la visite.
+try{localStorage.removeItem('on-donateur')}catch(e){}
+const saveD=()=>{};
+async function submitRequest(payload){
+  const res=await fetch(PUBLIC_API.url+'/functions/v1/demandes-on',{
+    method:'POST',headers:{'Content-Type':'application/json','apikey':PUBLIC_API.key},body:JSON.stringify(payload)
+  });
+  const result=await res.json().catch(()=>({}));
+  if(!res.ok||!result.reference)throw new Error(result.error||'Le service est indisponible. Réessayez plus tard.');
+  return result.reference;
+}
 const ch=$('#charte'),chForm=$('#chForm'),fab=$('#fab');
 let chOpener=null;
 const dLong=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}catch(e){return d}};
@@ -194,7 +204,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-charte]');
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ch.hidden)closeCharte()});
 
 function fillForm(){
-  document.getElementById('demo').hidden = Boolean(MAIL.service && MAIL.template && MAIL.publicKey);
+  document.getElementById('demo').hidden = false;
   const f=chForm.elements,d=D||{};
   f.date.min=today();f.date.value=d.date||plusDays(7);f.moment.value=d.moment||'aprem';
   if(d.lieu)f.lieu.value=d.lieu;f.ok.checked=!!d.ok;$('#chErr').textContent='';
@@ -203,64 +213,51 @@ function fillForm(){
 chForm.addEventListener('submit',e=>{e.preventDefault();signer()});
 $('#chSubmit').addEventListener('click',signer);
 chForm.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();signer()}});
-function signer(){
+let sending=false;
+async function signer(){
+  if(sending)return;
   const f=chForm.elements,err=$('#chErr');
-  const v={prenom:f.prenom.value.trim(),nom:f.nom.value.trim(),email:f.email.value.trim(),date:f.date.value,moment:f.moment.value,lieu:f.lieu.value,ok:f.ok.checked};
+  const v={prenom:f.prenom.value.trim(),nom:f.nom.value.trim(),email:f.email.value.trim(),date:f.date.value,moment:f.moment.value,lieu:f.lieu.value,consent:f.ok.checked};
   let bad=null;
   if(!v.prenom)bad=['prenom','Écrivez votre prénom.'];
   else if(!v.nom)bad=['nom','Écrivez votre nom.'];
-  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email))bad=['email','Vérifiez votre adresse e-mail, par exemple : prenom@mail.fr'];
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email))bad=['email','Vérifiez votre adresse e-mail.'];
   else if(!v.date||v.date<today())bad=['date','Choisissez un jour à partir d’aujourd’hui.'];
-  else if(!v.ok)bad=['ok','Cochez la case pour recevoir le rappel.'];
+  else if(!v.consent)bad=['ok','Cochez la case pour transmettre votre demande.'];
   if(bad){err.textContent=bad[1];f[bad[0]].focus();return}
-  const first=!D;
-  D=Object.assign(D||{},v);
-  if(first){D.num='ON-'+String(new Date().getFullYear()).slice(2)+'-'+String(Math.floor(1000+Math.random()*9000));D.signed=Date.now();D.dep=0}
-  saveD();audioInit();play('switch',.9);
-  openCharte('card');sendMail(first?'rappel':'change');
+  sending=true;$('#chSubmit').disabled=true;err.textContent='Envoi en cours…';
+  try{
+    const reference=await submitRequest({...v,type:'don'});
+    D={...v,num:reference,signed:Date.now()};
+    chForm.reset();err.textContent='';openCharte('card');
+  }catch(e){err.textContent=e.message||'Envoi impossible. Vérifiez votre connexion.'}
+  finally{sending=false;$('#chSubmit').disabled=false}
 }
+
+const partnerForm=$('#partnerForm');
+partnerForm.addEventListener('submit',async e=>{
+  e.preventDefault();const msg=$('#partnerMsg'),button=partnerForm.querySelector('button');
+  if(button.disabled)return;
+  const v=Object.fromEntries(new FormData(partnerForm));button.disabled=true;msg.textContent='Envoi en cours…';
+  try{
+    const reference=await submitRequest({...v,type:'partenaire',consent:partnerForm.elements.consent.checked});
+    msg.textContent='Demande enregistrée. Référence '+reference+'.';partnerForm.reset();
+  }catch(err){msg.textContent=err.message||'Envoi impossible. Réessayez plus tard.'}
+  finally{button.disabled=false}
+});
 
 function rdvTxt(){return dLong(D.date)+', '+MOM[D.moment][1]+' · '+D.lieu}
 function cardRender(){
   if(!D)return;
-  const n=cks.filter(x=>x.checked).length,off=!!D.dep;
-  $('#cardT').textContent=off?'Merci, '+D.prenom+' !':'Bravo, '+D.prenom+' !';
-  $('#cardLead').textContent=off?'Vous êtes donateur officiel ON. Votre appareil va être vérifié, effacé, puis offert. On vous écrira quand il aura trouvé quelqu’un.':'Vous êtes donateur ON. Plus qu’une étape pour devenir donateur officiel : déposer votre appareil.';
-  $('#dcard').classList.toggle('off',off);
-  $('#dcSt').textContent=off?'Carte de démonstration':'Donateur en route';
+  $('#cardT').textContent='Demande enregistrée';
+  $('#cardLead').textContent='Merci '+D.prenom+'. Vos préférences ont été transmises à l’équipe ON. Le dépôt reste à confirmer.';
+  $('#dcSt').textContent='Demande reçue';
   $('#dcName').textContent=D.prenom+' '+D.nom;
-  $('#dcNum').textContent='N° '+D.num;
-  $('#dcRdv').textContent=off?'Appareil déposé le '+new Date(D.dep).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'Rendez-vous : '+rdvTxt();
-  $('#s1t').textContent='le '+new Date(D.signed).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
-  $('#s2').classList.toggle('ok',n===cks.length);$('#s2t').textContent=n===cks.length?'Les 4 cases sont cochées':n+(n>1?' cases':' case')+' sur 4 · à cocher avant d’y aller';
-  $('#s3').classList.toggle('ok',off);$('#s3t').textContent=off?'Merci pour votre don':'Montrez votre numéro à l’accueil';
-  $('#cardBtns').hidden=off;$('#after').hidden=!off;$('#editBtn').hidden=off;
-  const dep=$('#depBtn');dep.dataset.c='';dep.textContent='J’ai déposé mon appareil';
-  mailRender(off?'merci':'rappel');
-}
-function mailParts(kind){
-  if(kind==='merci')return{sujet:'Merci '+D.prenom+' : vous êtes donateur officiel ON',corps:['Bonjour '+D.prenom+',','Votre appareil est bien arrivé. Vous êtes maintenant donateur officiel du Projet ON.','Il va être vérifié, ses données vont être effacées par un professionnel, puis il sera offert à une personne qui en a besoin. On vous écrira quand il aura trouvé quelqu’un.','Un proche a aussi un téléphone qui dort dans un tiroir ? Parlez-lui de ON.'],liste:null};
-  return{sujet:(kind==='change'?'Nouveau rendez-vous ON : ':'Votre rendez-vous ON : ')+dLong(D.date),corps:['Bonjour '+D.prenom+',','Merci d’avoir signé la charte du donateur ON. Votre rendez-vous : '+rdvTxt()+'.','Avant d’y aller, je coche :'],liste:CHECK_TXT,fin:'Votre numéro de donateur : '};
-}
-function mailRender(kind){
-  const m=mailParts(kind),box=$('#mailPrev');box.textContent='';
-  const h=document.createElement('div');h.className='mh';h.innerHTML='De : <b>Projet ON</b><br>À : <b></b><br>Objet : <b></b>';h.querySelectorAll('b')[1].textContent=D.email;h.querySelectorAll('b')[2].textContent=m.sujet;box.appendChild(h);
-  m.corps.forEach(t=>{const p=document.createElement('p');p.textContent=t;p.style.margin='0 0 8px';box.appendChild(p)});
-  if(m.liste){const ul=document.createElement('ul');m.liste.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});box.appendChild(ul);
-    const p=document.createElement('p');p.textContent=m.fin;const s=document.createElement('span');s.className='mnum';s.textContent=D.num;p.appendChild(s);p.appendChild(document.createTextNode(' Montrez-le à l’accueil : il fera de vous un donateur officiel.'));box.appendChild(p)}
-  $('#mailBox').querySelector('summary').textContent=kind==='merci'?'Voir le mail de remerciement':'Voir le mail de rappel';
-}
-async function sendMail(kind){
-  const msg=$('#cardMsg'),m=mailParts(kind==='change'?'change':kind);
-  if(!(MAIL.service&&MAIL.template&&MAIL.publicKey)){
-    msg.textContent='Démonstration. Voici un aperçu du message. Aucun e-mail envoyé.';
-    $('#mailBox').open=true;return;
-  }
-  msg.textContent='Envoi du mail…';
-  try{
-    const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:MAIL.service,template_id:MAIL.template,user_id:MAIL.publicKey,template_params:(()=>{const txt=m.corps.slice(1).join('\n\n')+(m.liste?'\n\n- '+m.liste.join('\n- ')+'\n\n'+m.fin+D.num+'. Montrez-le à l’accueil : il fera de vous un donateur officiel.':'');return{to_email:D.email,prenom:D.prenom,nom:D.nom,numero:D.num,sujet:m.sujet,rdv:rdvTxt(),message:txt,message_html:esc(txt).replace(/\n/g,'<br>')}})()})});
-    msg.textContent=r.ok?'Mail envoyé à '+D.email+'. Pensez à regarder dans vos indésirables.':'Le mail n’a pas pu partir. Votre carte est bien enregistrée.';
-  }catch(e){msg.textContent='Le mail n’a pas pu partir (pas de connexion ?). Votre carte est bien enregistrée.'}
+  $('#dcNum').textContent='Référence '+D.num;
+  $('#dcRdv').textContent='Préférence : '+rdvTxt();
+  $('#dsteps').hidden=true;$('#mailBox').hidden=true;$('#depBtn').hidden=true;
+  $('#editBtn').hidden=true;$('#after').hidden=true;
+  $('#cardMsg').textContent='Conservez votre référence. Aucun e-mail automatique n’est envoyé pour le moment.';
 }
 /* rappel dans l'agenda : un fichier .ics, avec une alerte la veille et une heure avant */
 function icsText(){
@@ -286,13 +283,6 @@ $('#icsBtn').addEventListener('click',async()=>{
     msg.textContent='Rappel prêt : ouvrez le fichier pour l’ajouter à votre agenda (il sonne la veille et une heure avant). Rien ne s’ouvre ? Notez votre rendez-vous : '+rdvTxt()+'.';
   }catch(e){msg.textContent='Le rappel n’a pas pu être créé sur cet appareil. Notez la date : '+rdvTxt()+'.'}
 });
-$('#depBtn').addEventListener('click',()=>{
-  const b=$('#depBtn');
-  if(!b.dataset.c){b.dataset.c='1';b.textContent='Je confirme : il est déposé';tick();return}
-  D.dep=Date.now();saveD();audioInit();play('switch',1);cardRender();fabUpdate();
-  $('#cardMsg').textContent='';sendMail('merci');ch.querySelector('.ch-panel').scrollTop=0;
-});
-$('#editBtn').addEventListener('click',()=>{tick();openCharte('form')});
 $('#resetBtn').addEventListener('click',()=>{
   const b=$('#resetBtn');
   if(!b.dataset.c){b.dataset.c='1';b.textContent='Oui, effacer ma carte de cet appareil';return}
@@ -308,7 +298,7 @@ let ctaSeen=new Set();
 const ctaObs=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?ctaSeen.add(e.target):ctaSeen.delete(e.target)}fabUpdate()});
 $$('[data-charte]').forEach(b=>{if(b!==fab)ctaObs.observe(b)});
 function fabUpdate(){
-  $('#fabT').textContent=D?(D.dep?'Carte de démonstration':'Ma carte ON'):'Simuler un don';
+  $('#fabT').textContent=D?('Ma demande ON'):'Proposer un don';
   if(!intro.classList.contains('gone')||!ch.hidden||!$('#balModal').hidden||ctaSeen.size){fab.classList.add('hide');return}
   fab.classList.remove('hide');
 }
