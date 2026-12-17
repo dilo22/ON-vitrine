@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet ON · Rallumez un écran</title>
+<link rel="icon" href="images/5facca775121.png">
+<meta name="description" content="Découvrez ON, le projet solidaire de Com’Osé à Toulon. Donner un appareil, apprendre à s’en servir ou devenir partenaire.">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================================================================ INTRO : le logo s'allume -->
+
+<div id="intro">
+  <div class="flood"></div><div class="deco m"></div><div class="deco l"></div>
+  <div class="intro-in">
+    <p class="intro-top fade">Toulon Provence Méditerranée</p>
+    <button class="logo-btn" id="power" aria-pressed="false" aria-label="Allumer le site Projet ON">
+      <svg viewBox="0 0 892 820" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgg" x1="0" x2="1"><stop offset="0" stop-color="#121A72"/><stop offset=".42" stop-color="#2433A6"/><stop offset=".8" stop-color="#145E62"/><stop offset="1" stop-color="#005C52"/></linearGradient>
+          <radialGradient id="glw"><stop offset=".55" stop-color="#D3EAE6" stop-opacity=".55"/><stop offset="1" stop-color="#D3EAE6" stop-opacity="0"/></radialGradient>
+          <clipPath id="pcl"><rect x="100" y="110" width="690" height="194" rx="97"/></clipPath>
+        </defs>
+        <ellipse class="lg-glow" cx="446" cy="410" rx="640" ry="600" fill="url(#glw)"/>
+        <rect class="lg-card" width="892" height="820" rx="155"/>
+        <g clip-path="url(#pcl)"><rect class="pill-off" x="100" y="110" width="690" height="194"/><rect class="pill-on" x="100" y="110" width="690" height="194" fill="url(#lgg)"/><text class="ptxt" x="174" y="241">PROJET</text></g>
+        <circle class="knob" cx="694" cy="207" r="72"/>
+        <circle class="lg-ring" cx="694" cy="207" r="72"/>
+        <g class="mark" transform="translate(97 362) scale(1.95)"><path pathLength="1" d="M138.4 46.4A70 70 0 1 1 37.6 46.4"/><path pathLength="1" d="M88 25V82"/><path pathLength="1" d="M218 165V25L331 165V25"/></g>
+      </svg>
+    </button>
+    <p class="intro-hint fade">Touchez l’interrupteur pour allumer.<small>Le son s’active : montez le volume.</small></p>
+  </div>
+  <p class="intro-tag fade" aria-live="polite"><span>On n’a pas tous les mêmes moyens.</span><span>On a tous les mêmes droits.</span></p>
+  <div class="intro-foot fade"><button class="skip" id="skip">Entrer sans le son</button></div>
+</div>
+
+
+<!-- ================================================================ SHARED -->
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header id="top"><div class="wrap">
+  <a class="brand" href="#accueil" aria-label="Projet ON, accueil"><img src="images/5facca775121.png" alt="" width="50" height="46"><span>Projet ON</span></a>
+  <nav id="menu" aria-label="Menu principal"><a href="#accueil" data-r="accueil">Accueil</a><a href="#nous" data-r="nous">Qui sommes-nous ?</a></nav>
+  <button class="snd" id="snd" aria-pressed="true" aria-label="Couper le son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+</div></header>
+<div id="contenu"></div>
+
+<!-- ================================================================ PAGE 1 : L'ESSENTIEL -->
+<main class="page" id="p-accueil">
+
+<section class="hero">
+  <span class="ring r1"></span><span class="ring r2"></span>
+  <div class="wrap cols">
+    <div>
+      <span class="eyebrow" style="color:var(--mint)">Toulon Provence Méditerranée</span>
+      <h1>Rallumez <span>un écran.</span></h1>
+      <p class="lead">Un téléphone dort dans votre tiroir ? À Toulon, le projet ON veut lui donner une seconde vie en l’offrant à une personne qui en a besoin et en l’aidant à s’en servir.</p>
+      <div class="btns"><a class="btn-on" href="#aide-moi">J’ai besoin d’aide</a><a class="btn2" href="#donner">Je veux donner</a></div>
+      <a class="partner-link" href="#partenaires">Devenir partenaire <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="phonepic"><img src="images/cb10b2f8911d.webp" alt="Un ancien téléphone rallumé, l’écran affiche le logo Projet ON" width="552" height="648"><span class="badge b1"><i></i>Appareil rallumé</span><span class="badge b2">100 % gratuit</span></div>
+  </div>
+</section>
+<section class="sec on-lilac" id="allumer">
+
+
+  <div class="wrap split">
+    <div class="win rv" id="win">
+      <img src="images/e272b9d38e4c.webp" alt="" width="960" height="540" loading="lazy">
+      <canvas id="winCv" role="img" aria-label="Animation : le tiroir s’ouvre, l’ancien téléphone en sort et se rallume sur le logo ON"></canvas>
+      <img class="endf" src="images/8a1abaace8b9.webp" alt="" width="960" height="540" loading="lazy">
+      <div class="dim"></div><div class="flash"></div>
+      <div class="gath" aria-hidden="true"><span class="g1"><i></i>Ceux qui donnent</span><span class="g2"><i></i>Ceux qui apprennent</span><span class="g3"><i></i>Ceux qui accompagnent</span></div>
+      <button class="go" id="winGo" type="button"><i></i>Allumer</button>
+    </div>
+    <div>
+      <span class="eyebrow rv">Pourquoi « ON » ?</span>
+      <h2 class="rv">Deux lettres, deux lectures.</h2>
+      <div class="switchrow rv"><span class="act" id="swl">Éteint</span><button class="sw" id="sw" aria-pressed="false" aria-label="Allumer : jouer l’animation"></button><span id="swr">Allumé</span></div>
+      <ol class="reads rv" aria-live="polite">
+        <li id="rd1"><span><b>ON qui allume.</b>Le bouton qui met un appareil en marche : celui qui dormait dans un tiroir reprend du service.</span></li>
+        <li id="rd2"><span><b>on qui rassemble.</b>Ceux qui donnent, ceux qui apprennent et ceux qui accompagnent. Il n’y a plus de « nous » et de « eux ». Il y a ON.</span></li>
+      </ol>
+      <p class="motto rv">On n’a pas tous les mêmes moyens. On a tous les mêmes droits.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" id="aide-moi">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow rv">Vous avez besoin d’aide ?</span><h2 class="rv">On commence là où vous en êtes.</h2>
+      <p class="lead">Les dons d’appareils et les ateliers sont en préparation. Vous pouvez déjà <a href="#balise">utiliser La Balise</a> gratuitement.</p></div>
+    <div class="grid3">
+      <div class="box mint helpc rv"><span class="num">1</span><span class="tag">Pas de téléphone ?</span><h3>ON partage.</h3><p>Un appareil vérifié, offert, avec son chargeur et un guide. Demandez à la personne qui vous suit : CCAS, France Services, assistante sociale.</p></div>
+      <div class="box lilac helpc rv"><span class="num">2</span><span class="tag">Pas à l’aise ?</span><h3>ON apprend.</h3><p>Les Escales : quatre ateliers gratuits en petit groupe, près de chez vous. On apprend à se servir de son téléphone, pas à pas.</p></div>
+      <div class="box line helpc rv"><span class="num">3</span><span class="tag">Une démarche à faire ?</span><h3>ON avance.</h3><p>La Balise : des étapes simples et des vidéos courtes pour le bus, la CAF, un travail ou un rendez-vous médical.</p><a class="more" href="#balise">Essayer La Balise ↓</a></div>
+    </div>
+  </div>
+</section>
+<section class="sec on-lilac" id="donner">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow rv">Vous voulez donner ?</span><h2 class="rv">Votre ancien téléphone peut se rallumer pour quelqu’un.</h2>
+      <p class="lead dstat rv">La collecte se prépare à Toulon. Vous pouvez essayer le parcours de don avec des informations fictives. Aucun dépôt ne sera réservé.</p></div>
+    <ol class="path rv" aria-label="Devenir donateur en 3 étapes">
+      <li><b>1</b><span>Simuler un don<small>1 minute, en ligne</small></span></li>
+      <li><b>2</b><span>Je prépare mon appareil<small>4 cases à cocher</small></span></li>
+      <li><b>3</b><span>Je le dépose<small>et je deviens donateur officiel</small></span></li>
+    </ol>
+    <div class="btns rv dgo"><button class="btn-on" type="button" data-charte>Simuler un don</button></div>
+    <div class="grid2">
+      <div class="box mint rv"><h3>Ce qu’on accepte</h3><ul class="list ok"><li>Smartphones 4G ou 5G</li><li>Ordinateurs et tablettes</li><li>Chargeurs et câbles, de préférence USB-C</li></ul><ul class="list no" style="margin-top:6px"><li>Pas de téléphones seulement 2G ou 3G : ces réseaux s’éteignent</li><li>Une batterie gonflée ou abîmée : signalez-la à l’accueil</li></ul></div>
+      <div class="box rv" id="check"><h3>Avant d’y aller, je coche.</h3>
+        <p class="ckin">Quatre gestes, cinq minutes. À chaque case, votre téléphone se rapproche de la personne qui l’attend.</p>
+        <div class="ckbar"><span class="mini" id="ckSw" aria-hidden="true"></span><span id="ckCount" aria-live="polite">0 sur 4</span></div>
+        <label class="ck"><input type="checkbox"> Je sauvegarde mes photos et mes contacts</label>
+        <label class="ck"><input type="checkbox"> Je déconnecte mon compte Google ou Apple</label>
+        <label class="ck"><input type="checkbox"> Je retire ma carte SIM</label>
+        <label class="ck"><input type="checkbox"> J’ajoute le chargeur si je l’ai</label>
+        <div class="ckdone" id="ckdone" hidden><p><b>C’est prêt !</b> Il ne reste qu’une chose : le déposer. Vos données seront de toute façon effacées par un professionnel.</p><button class="btn-on" type="button" data-charte>Je choisis mon jour de dépôt</button></div></div>
+    </div>
+    <div class="box blue rv" style="margin-top:16px"><h3>Où donner ?</h3><p>D’abord à Toulon, dans des lieux avec un accueil. Adresses et horaires publiés au lancement.</p><div class="places"><span style="color:var(--blue)">Mairie et CCAS</span><span style="color:var(--blue)">Université de Toulon</span><span style="color:var(--blue)">France Services</span><span style="color:var(--blue)">Entreprises partenaires</span></div>
+      <div class="btns"><button class="btn-on wbtn" type="button" data-charte>Essayer le choix du lieu et du jour</button></div></div>
+  </div>
+</section>
+<section class="sec" id="partenaires" aria-labelledby="titre-part">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow">Entreprises, associations et collectivités</span>
+      <h2 id="titre-part">Comment participer à ON ?</h2>
+      <p class="lead">Nous préparons une première collecte à Toulon, le Grand Rallumage. Voici trois façons de nous rejoindre.</p>
+    </div>
+    <div class="grid3">
+      <article class="box mint"><span class="tag">Collecte</span><h3>Accueillir une boîte ON</h3><p>Installez un point de dépôt dans un lieu fréquenté. Une personne de votre équipe pourra expliquer comment préparer un don.</p></article>
+      <article class="box lilac"><span class="tag">Matériel</span><h3>Équiper une personne</h3><p>Votre entreprise renouvelle son matériel ? Identifiez les téléphones, tablettes et ordinateurs qui pourraient encore servir.</p></article>
+      <article class="box line"><span class="tag">Ateliers</span><h3>Accueillir une Escale</h3><p>Proposez une salle accessible, une connexion Internet ou du temps pour accompagner un petit groupe dans ses premières démarches.</p></article>
+    </div>
+    <a class="partner-link" href="#nous">Découvrir l’équipe de Com’Osé <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<section class="sec on-lilac">
+  <div class="wrap grid2" style="align-items:start">
+    <div><span class="eyebrow rv">Questions fréquentes</span><h2 class="rv">Vous vous demandez…</h2></div>
+    <div class="rv" id="faq"></div>
+  </div>
+</section>
+<section class="sec on-blue" id="balise">
+
+  <span class="ring" aria-hidden="true"></span>
+  <div class="wrap balg">
+    <div>
+      <span class="eyebrow rv">ON avance · La Balise</span>
+      <h2 class="rv">Un guide dans votre poche, pour vos démarches du quotidien.</h2>
+      <p class="lead rv">Touchez un dessin, suivez les étapes. Prendre le bus, la CAF, trouver un travail, éviter une arnaque, trouver sa mairie, ou une personne pour vous aider près de chez vous.</p>
+      <div class="feat rv"><span>Gratuit<small>sans compte, sans cookie</small></span><span>Facile à lire<small>taille du texte, lecture dys</small></span><span>Une carte<small>pour trouver de l’aide</small></span></div>
+      <div class="btns rv"><a class="btn-on balise-out" href="https://dilo22.github.io/La-Balise/">Ouvrir La Balise en grand</a></div>
+    </div>
+    <div>
+      <div class="dev" id="dev">
+        <div class="body"><span class="k k1"></span><span class="k k2"></span><span class="k k3"></span><span class="k k4"></span>
+          <div class="scr">
+            <div class="stat"><span>10:24</span><span class="ic"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.2 6.6a6.8 6.8 0 0 1 9.6 0l-1.6 1.6a4.5 4.5 0 0 0-6.4 0zM.8 4.2a10.2 10.2 0 0 1 14.4 0l-1.6 1.6a7.9 7.9 0 0 0-11.2 0z" fill="currentColor"/></svg><svg viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="8" rx="2" fill="currentColor"/><path d="M25 4.5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".5"/></svg></span></div>
+            <span class="island" aria-hidden="true"></span>
+            <iframe id="balFrame" title="La Balise, le vrai site"></iframe>
+            <div class="bar" aria-hidden="true"><span class="url"><svg viewBox="0 0 10 13"><rect x="0" y="5.5" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M2.2 6V4a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>La Balise · Toulon</span></div>
+            <span class="homei" aria-hidden="true"></span><span class="glare" aria-hidden="true"></span>
+            <button class="tap balise-out" type="button" aria-label="Ouvrir La Balise en grand"><span>Touchez pour essayer <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          </div>
+        </div>
+        <span class="floor" aria-hidden="true"></span>
+      </div>
+      <p class="devcap"><span class="d">C’est la vraie Balise : cliquez sur un dessin, ou cherchez « bus ».</span><span class="m">C’est la vraie Balise. Touchez le téléphone pour l’ouvrir en grand.</span></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================================================================ PAGE 2 : QUI SOMMES-NOUS -->
+<main class="page" id="p-nous">
+
+<section class="nhead">
+  <span class="ring" aria-hidden="true"></span>
+  <div class="wrap cols">
+    <div><span class="eyebrow" style="color:var(--mint)">Qui sommes-nous ?</span><h1>Le déjà-vu, c’est dépassé.</h1><p class="lead">Com’Osé est une agence de communication de Toulon. Notre conviction : une idée qui ose n’a de valeur que si elle sert les personnes à qui elle s’adresse. On ne communique pas sur les gens, on communique avec eux.</p></div>
+    <img class="logobig" src="images/41524679bbd5.webp" alt="Com’Osé" width="450" height="112">
+  </div>
+</section>
+<section class="sec on-lilac">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow rv">L’équipe</span><h2 class="rv">Six regards, une seule équipe.</h2></div>
+    <div class="crew" id="crew"></div>
+    <p class="motto rv">« Ne jamais prendre l’évidence pour une réponse, ni la différence pour un obstacle. »</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h" style="text-align:center"><span class="eyebrow rv">De l’agence au projet</span><h2 class="rv" style="margin:0 auto">Touchez la flèche.</h2></div>
+    <div class="link rv" id="link">
+      <div class="node a"><img src="images/41524679bbd5.webp" alt="Com’Osé" width="450" height="112"><b>L’agence</b></div>
+      <button class="arrow" id="arrow" type="button" aria-pressed="false" aria-label="Relier Com’Osé au Projet ON"><span class="track"><span class="fill"></span><span class="dash"></span><span class="head"></span><span class="kb"></span></span><span class="lbl">imagine et porte <i>→</i></span></button>
+      <div class="node b"><img src="images/5df054a143b9.webp" alt="Projet ON" width="560" height="515"><b>Le projet</b></div>
+    </div>
+    <p class="linkcap" aria-live="polite">Le Projet ON est imaginé et porté par Com’Osé.</p>
+  </div>
+</section>
+<section class="sec on-mint">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow rv">Le Projet ON en quelques lignes</span><h2 class="rv">On n’a pas tous les mêmes moyens. On a tous les mêmes droits.</h2></div>
+    <div class="lines">
+      <div class="ln rv"><b>Quoi</b><p>Un projet solidaire pour que le numérique ne laisse personne de côté.</p></div>
+      <div class="ln rv"><b>Pour qui</b><p>Les habitants de la Métropole Toulon Provence Méditerranée qui ont du mal avec le numérique, quel que soit leur âge.</p></div>
+      <div class="ln rv"><b>Comment</b><p>Trois étapes : ON partage (des appareils offerts), ON apprend (les ateliers des Escales), ON avance (La Balise).</p></div>
+      <div class="ln rv"><b>Où</b><p>À Toulon d’abord, puis dans les onze autres communes de la Métropole.</p></div>
+      <div class="ln rv"><b>Avec qui</b><p>Les acteurs qui agissent déjà sur le territoire : associations, médiateurs numériques, France Services, CCAS, médiathèques. Partenaires envisagés, échanges en cours.</p></div>
+      <div class="ln rv"><b>Pourquoi « ON »</b><p>Le bouton qui allume un appareil, et le « on » qui rassemble ceux qui donnent, ceux qui apprennent et ceux qui accompagnent.</p></div>
+    </div>
+    <div class="btns rv"><button class="btn-on" type="button" data-charte>Découvrir la charte du donateur</button><a class="btn2" href="#accueil">Retour à l’accueil</a></div>
+  </div>
+</section>
+</main>
+<div id="balModal" role="dialog" aria-modal="true" aria-label="La Balise en grand" hidden>
+
+<div class="mb"><span>La Balise</span><button type="button" id="balClose">Fermer</button></div><iframe id="balBig" title="La Balise en grand"></iframe></div>
+
+
+<!-- ================================================================ FOOTER -->
+
+
+<!-- ================================================================ CHARTE DU DONATEUR -->
+
+<div id="charte" role="dialog" aria-modal="true" aria-labelledby="chTitle" hidden>
+  <div class="ch-back" data-close></div>
+  <div class="ch-panel" tabindex="-1">
+    <button class="ch-x" type="button" data-close aria-label="Fermer">×</button>
+
+    <div class="ch-v" data-v="hello">
+      <span class="ch-on" aria-hidden="true"></span>
+      <h2 id="chTitle">Bienvenue sur ON.</h2>
+      <p>Un ancien téléphone dort dans un tiroir ? Signez la charte du donateur : on vous rappelle le jour du dépôt, et vous devenez <b>donateur officiel</b> dès qu’il est déposé.</p>
+      <div class="ch-btns"><button class="btn-on" type="button" data-go="form">Simuler un don</button><a class="btn2" href="#aide-moi" data-close>Je cherche de l’aide</a></div>
+      <button class="ch-later" type="button" data-close>Plus tard, je visite d’abord</button>
+    </div>
+
+    <form class="ch-v" data-v="form" id="chForm" novalidate hidden>
+      <span class="eyebrow">La charte du donateur ON</span>
+      <h2>Je m’engage. ON aussi.</h2>
+      <p id="demo">Aucune collecte n’est ouverte. Démonstration. Utilisez des données fictives. Votre carte reste sur cet appareil. Aucun e-mail ne sera envoyé.</p>
+      <div class="pact">
+        <div><h3>Je m’engage à</h3><ul><li>préparer mon appareil : les 4 cases « Avant d’y aller »</li><li>le déposer dans un lieu ON, le jour que je choisis</li><li>en parler autour de moi</li></ul></div>
+        <div><h3>ON s’engage à</h3><ul><li>faire effacer mes données par un professionnel</li><li>l’offrir gratuitement à une personne qui en a besoin</li><li>me prévenir quand il a trouvé quelqu’un</li></ul></div>
+      </div>
+      <div class="row2"><label class="fld">Prénom<input name="prenom" value="Camille" readonly autocomplete="off" placeholder="Camille" required></label><label class="fld">Nom<input name="nom" value="Exemple" readonly autocomplete="off" placeholder="Exemple" required></label></div>
+      <label class="fld">Adresse e-mail<input name="email" value="camille@example.org" readonly type="email" inputmode="email" autocomplete="off" placeholder="camille@example.org" required></label>
+      <div class="when"><b>Je le dépose…</b>
+        <div class="row2"><label class="fld">le<input name="date" type="date" required></label>
+        <label class="fld">vers<select name="moment"><option value="matin">10 h, le matin</option><option value="midi">12 h, à midi</option><option value="aprem" selected>15 h, l’après-midi</option><option value="soir">17 h 30, en fin de journée</option></select></label></div>
+        <label class="fld">à<select name="lieu"><option>Mairie et CCAS</option><option>Université de Toulon</option><option>France Services</option><option>Entreprise partenaire</option></select></label>
+      </div>
+      <label class="cons"><input type="checkbox" name="ok" required> Je comprends que ce don est fictif et qu’aucun rendez-vous ne sera pris. </label>
+      <p class="ch-note">Ces informations servent seulement au rappel et au suivi de votre don. Elles ne sont ni vendues, ni partagées. </p>
+      <p class="ch-err" id="chErr" aria-live="assertive"></p>
+      <div class="ch-btns"><button class="btn-on" type="button" id="chSubmit">Simuler un don</button></div>
+    </form>
+
+    <div class="ch-v" data-v="card" hidden>
+      <h2 id="cardT">Bravo !</h2>
+      <p id="cardLead"></p>
+      <div class="dcard" id="dcard">
+        <div class="dc-top"><img src="images/5facca775121.png" alt="" width="46" height="42"><span class="dc-st" id="dcSt">Donateur en route</span></div>
+        <span class="dc-lab">Carte de donateur ON</span>
+        <span class="dc-name" id="dcName"></span>
+        <span class="dc-num" id="dcNum"></span>
+        <div class="dc-rdv" id="dcRdv"></div>
+      </div>
+      <ol class="dsteps" id="dsteps">
+        <li class="ok" id="s1"><i data-n="1"></i><span>Charte signée<small id="s1t"></small></span></li>
+        <li id="s2"><i data-n="2"></i><span>Appareil prêt<small id="s2t">0 case sur 4</small></span></li>
+        <li id="s3"><i data-n="3"></i><span>Appareil déposé<small id="s3t">Montrez votre numéro à l’accueil</small></span></li>
+      </ol>
+      <div class="ch-btns" id="cardBtns"><button class="btn-on" type="button" id="icsBtn">Ajouter le rappel à mon agenda</button><button class="btn2" type="button" id="depBtn">J’ai déposé mon appareil</button></div>
+      <p class="ch-note" id="cardMsg" aria-live="polite"></p>
+      <details class="mailprev" id="mailBox"><summary>Voir le mail de rappel</summary><div class="mail" id="mailPrev"></div></details>
+      <div class="after" id="after" hidden><p>Un proche a aussi un téléphone qui dort ? Envoyez-lui ON.</p><div class="ch-btns" style="margin-top:12px"><button class="btn2" type="button" id="shareBtn" style="color:var(--green)">Partager ON</button></div></div>
+      <div class="ch-btns" style="margin-top:10px"><button class="ch-later" type="button" id="editBtn">Changer le jour ou le lieu</button><button class="ch-later" type="button" id="resetBtn">Effacer ma carte</button></div>
+    </div>
+  </div>
+</div>
+<button class="fab hide" type="button" id="fab" data-charte><i aria-hidden="true"></i><span id="fabT">Simuler un don</span></button>
+
+<footer id="pied"><div class="wrap">
+  <div class="fgrid">
+    <img class="lg" src="images/5df054a143b9.webp" alt="Projet ON" width="560" height="515" loading="lazy">
+    <p class="sl">On n’a pas tous les mêmes moyens. <span>On a tous les mêmes droits.</span></p>
+    <nav class="fnav" aria-label="Pied de page"><a href="#accueil">Accueil</a><a href="#nous">Qui sommes-nous ?</a><a href="#partenaires">Devenir partenaire</a><a href="#balise" data-go="balise">La Balise</a></nav>
+  </div>
+  <div class="fbot"><span class="by">Une initiative <img src="images/41524679bbd5.webp" alt="Com’Osé" width="450" height="112" loading="lazy"></span><span>Projet ON · Toulon Provence Méditerranée</span></div>
+</div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
